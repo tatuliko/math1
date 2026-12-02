@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ზომების ექსპედიცია — სათავგადასავლო რუკა (IV კლასი)</title>
+  <title>ზომების ექსპედიცია — სიგრძის ერთეულები (IV კლასი)</title>
   <style>
     :root {
-      --sky: #e0f2fe;
-      --sand: #fef3c7;
-      --sand-dark: #f59e0b;
       --forest: #059669;
       --forest-dark: #047857;
       --forest-light: #d1fae5;
@@ -18,8 +15,6 @@
       --mountain: #7c3aed;
       --mountain-light: #ede9fe;
       --coral: #e11d48;
-      --coral-light: #ffe4e6;
-      --card: #ffffff;
       --text: #1e293b;
       --muted: #475569;
       --border: #cbd5e1;
@@ -40,9 +35,9 @@
       padding-bottom: 48px;
     }
 
-    /* Top HUD / Status Bar */
+    /* Top Bar */
     .hud {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 3px solid #fbbf24;
       padding: 12px 18px;
@@ -53,7 +48,7 @@
     }
 
     .hud-inner {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -126,9 +121,8 @@
       transform: scale(1.03);
     }
 
-    /* Container & Views */
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 24px auto 0;
       padding: 0 16px;
     }
@@ -147,7 +141,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ================= EXPEDITION MAP VIEW ================= */
+    /* ================= EXPEDITION MAP ================= */
     .map-banner {
       background: #ffffff;
       border-radius: 24px;
@@ -162,11 +156,6 @@
       font-size: 1.55rem;
       color: #0f172a;
       margin-bottom: 6px;
-    }
-
-    .map-banner p {
-      color: var(--muted);
-      font-size: 1.02rem;
     }
 
     .camps-grid {
@@ -184,9 +173,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-      position: relative;
-      overflow: hidden;
+      transition: transform 0.2s;
     }
 
     .camp-card:hover {
@@ -257,7 +244,7 @@
     .camp-2 .btn-enter { background: var(--forest); }
     .camp-3 .btn-enter { background: var(--mountain); }
 
-    /* ================= SHARED CARD STYLES ================= */
+    /* ================= SHARED PANEL ================= */
     .panel {
       background: #ffffff;
       border-radius: 24px;
@@ -270,17 +257,17 @@
     .step-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 20px;
     }
 
     .step-pill {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 14px;
       border: 2px solid var(--border);
       background: #ffffff;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       color: var(--muted);
     }
@@ -291,15 +278,10 @@
       color: #ffffff;
     }
 
-    .theory-step {
-      display: none;
-    }
+    .theory-step { display: none; }
+    .theory-step.active { display: block; }
 
-    .theory-step.active {
-      display: block;
-    }
-
-    /* ================= CAMP 1: SIMPLE VISUAL THEORY ================= */
+    /* ================= CAMP 1: THEORY & FORMULAS ================= */
     .unit-selector {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -333,7 +315,6 @@
     .u-btn .lbl {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .spotlight-box {
@@ -342,29 +323,18 @@
       border-radius: 20px;
       padding: 22px;
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 110px 1fr;
       gap: 20px;
       align-items: center;
     }
 
     .spotlight-emoji {
-      font-size: 4.5rem;
+      font-size: 4.2rem;
       text-align: center;
       background: #ffffff;
       border-radius: 18px;
-      padding: 14px;
+      padding: 12px;
       border: 2px solid #bae6fd;
-    }
-
-    .spotlight-text h3 {
-      font-size: 1.35rem;
-      color: var(--ocean-dark);
-      margin-bottom: 8px;
-    }
-
-    .spotlight-text p {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
     }
 
     .rule-chip {
@@ -375,15 +345,64 @@
       font-weight: 800;
       padding: 6px 14px;
       border-radius: 12px;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
-    /* Visual Difference Comparison */
+    /* Formula Boxes */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .formula-card {
+      border-radius: 18px;
+      padding: 18px;
+      border: 2px solid #bae6fd;
+      background: #f8fafc;
+    }
+
+    .formula-card.blue { background: #eff6ff; border-color: #60a5fa; }
+    .formula-card.green { background: #ecfdf5; border-color: #34d399; }
+    .formula-card.amber { background: #fffbeb; border-color: #fbbf24; }
+
+    .formula-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .formula-math {
+      font-size: 1.15rem;
+      font-weight: 900;
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed #94a3b8;
+      margin: 10px 0;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .book-example {
+      background: #f0f9ff;
+      border-left: 5px solid #0284c7;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    /* Comparison Bars */
     .compare-row {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 16px;
+      gap: 12px;
+      margin-top: 14px;
     }
 
     .bar-item {
@@ -397,16 +416,43 @@
       display: flex;
       justify-content: space-between;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .visual-bar {
-      height: 18px;
+      height: 16px;
       border-radius: 999px;
-      transition: width 0.5s ease;
     }
 
-    /* Interactive Ruler */
+    /* Read Table (like textbook p.82) */
+    .read-table {
+      width: 100%;
+      max-width: 420px;
+      border-collapse: collapse;
+      margin-top: 16px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+    }
+
+    .read-table th {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 10px;
+      border: 1px solid #38bdf8;
+    }
+
+    .read-table td {
+      padding: 8px 12px;
+      text-align: center;
+      border: 1px solid #bae6fd;
+      font-weight: 700;
+    }
+
+    /* Ruler */
     .ruler-area {
       overflow-x: auto;
       background: #fffbeb;
@@ -479,7 +525,7 @@
       white-space: nowrap;
     }
 
-    /* ================= CAMP 2: SORTING & LEVELS ================= */
+    /* ================= CAMP 2: SORTING ================= */
     .level-bar {
       display: flex;
       justify-content: space-between;
@@ -508,21 +554,12 @@
       background: #f8fafc;
       border: 3px dashed #94a3b8;
       border-radius: 20px;
-      padding: 24px 16px;
+      padding: 22px 16px;
       margin-bottom: 18px;
     }
 
-    .item-emoji {
-      font-size: 4.2rem;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .item-name {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
+    .item-emoji { font-size: 4rem; display: block; margin-bottom: 6px; }
+    .item-name { font-size: 1.35rem; font-weight: 800; color: #0f172a; }
 
     .backpacks-grid {
       display: grid;
@@ -546,23 +583,13 @@
       transform: translateY(-3px);
     }
 
-    .bp-btn.correct {
-      background: var(--forest);
-      border-color: var(--forest-dark);
-      color: #ffffff;
-    }
-
-    .bp-btn.wrong {
-      background: var(--coral);
-      border-color: #be123c;
-      color: #ffffff;
-    }
-
-    .bp-icon { font-size: 1.6rem; display: block; }
+    .bp-btn.correct { background: var(--forest); border-color: var(--forest-dark); color: #ffffff; }
+    .bp-btn.wrong { background: var(--coral); border-color: #be123c; color: #ffffff; }
+    .bp-icon { font-size: 1.5rem; display: block; }
     .bp-unit { font-size: 1.25rem; font-weight: 900; display: block; }
     .bp-sub { font-size: 0.78rem; font-weight: 600; }
 
-    /* ================= CAMP 3: MOUNTAIN CLIMB ================= */
+    /* ================= CAMP 3: CONVERSIONS ================= */
     .mountain-progress {
       background: var(--mountain-light);
       border-radius: 16px;
@@ -575,7 +602,6 @@
       background: #ddd6fe;
       border-radius: 999px;
       margin-top: 10px;
-      position: relative;
       overflow: hidden;
     }
 
@@ -596,25 +622,31 @@
     }
 
     .eq-row {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 16px 0;
+      gap: 10px;
+      margin: 18px 0;
     }
 
     .num-box {
-      width: 145px;
+      width: 130px;
       padding: 10px;
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       font-weight: 800;
       text-align: center;
       border: 3px solid var(--mountain);
       border-radius: 14px;
       outline: none;
+      background: #ffffff;
+    }
+
+    .num-box.active-field {
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.25);
+      background: #fefce8;
     }
 
     .num-pad {
@@ -637,6 +669,20 @@
 
     .pad-key:hover { background: var(--mountain-light); }
 
+    .mini-formula {
+      margin-top: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #92400e;
+      display: none;
+    }
+
+    .mini-formula.show { display: inline-block; }
+
     .msg-box {
       margin-top: 16px;
       padding: 14px 18px;
@@ -653,27 +699,22 @@
       background: var(--ocean);
       color: #ffffff;
       border: none;
-      padding: 11px 22px;
+      padding: 11px 20px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       cursor: pointer;
     }
 
     .action-btn.purple { background: var(--mountain); }
     .action-btn.green { background: var(--forest); }
+    .action-btn.outline { background: #ffffff; color: var(--mountain); border: 2px solid var(--mountain); }
 
     @media (max-width: 680px) {
-      .unit-selector, .backpacks-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .spotlight-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .num-pad {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .unit-selector, .backpacks-grid { grid-template-columns: repeat(2, 1fr); }
+      .spotlight-box { grid-template-columns: 1fr; text-align: center; }
+      .num-pad { grid-template-columns: repeat(4, 1fr); }
+      .eq-row { font-size: 1.45rem; }
     }
   </style>
 </head>
@@ -690,7 +731,7 @@
         </div>
       </div>
       <div class="hud-stats">
-        <div class="stat-badge" id="total-stars">⭐ ვარსკვლავები: 0</div>
+        <div class="stat-badge" id="total-stars">⭐ ვარსკვლავები: 0 / 31</div>
         <button class="map-home-btn" id="btn-back-map">🗺️ რუკაზე დაბრუნება</button>
       </div>
     </div>
@@ -702,17 +743,17 @@
     <section id="view-map" class="view active">
       <div class="map-banner">
         <h2>🗺️ კეთილი იყოს შენი მობრძანება ზომების ექსპედიციაში!</h2>
-        <p>აირჩიე ბანაკი რუკაზე, გაიარე თავგადასავალი და შეაგროვე ყველა ვარსკვლავი!</p>
+        <p style="color: var(--muted);">გაიარე სამივე ბანაკი, ისწავლე გამოთვლის ფორმულები და შეაგროვე 31-ვე ვარსკვლავი!</p>
       </div>
 
       <div class="camps-grid">
         <!-- Camp 1 -->
         <div class="camp-card camp-1">
           <div>
-            <span class="camp-tag">ბანაკი 1 • ახალი მასალა</span>
+            <span class="camp-tag">ბანაკი 1 • თეორია და ფორმულები</span>
             <div class="camp-illustration">⛺</div>
             <h3>აღმოჩენების კარავი</h3>
-            <p>მარტივად გაიცანი სიგრძის 5 ერთეული, შეადარე მათი ზომები ერთმანეთს და გამოიკვლიე სახაზავი.</p>
+            <p>გაიცანი 5 ერთეული, შეადარე მათი ზომები, ისწავლე <strong>გამოთვლის ფორმულები</strong> და გამოიკვლიე სახაზავი.</p>
           </div>
           <div class="camp-footer">
             <span class="camp-stars" id="stars-c1">⭐ 0 / 1</span>
@@ -723,13 +764,13 @@
         <!-- Camp 2 -->
         <div class="camp-card camp-2">
           <div>
-            <span class="camp-tag">ბანაკი 2 • პრაქტიკული თამაში</span>
+            <span class="camp-tag">ბანაკი 2 • 14 პრაქტიკული დავალება</span>
             <div class="camp-illustration">🎒</div>
             <h3>საგანძურის დახარისხება</h3>
-            <p>ჩაალაგე ნივთები სწორ საზომ ზურგჩანთაში — დაიწყე მარტივით და გადადი უფრო საინტერესო დონეზე!</p>
+            <p>ჩაალაგე 14 სხვადასხვა საგანი და მანძილი სწორ საზომ ზურგჩანთაში (მარტივიდან რთულისკენ).</p>
           </div>
           <div class="camp-footer">
-            <span class="camp-stars" id="stars-c2">⭐ 0 / 10</span>
+            <span class="camp-stars" id="stars-c2">⭐ 0 / 14</span>
             <button class="btn-enter" data-open="view-camp2">თამაში ➔</button>
           </div>
         </div>
@@ -737,34 +778,33 @@
         <!-- Camp 3 -->
         <div class="camp-card camp-3">
           <div>
-            <span class="camp-tag">ბანაკი 3 • მთავარი გამოცდა</span>
+            <span class="camp-tag">ბანაკი 3 • 16 გამოთვლითი ამოცანა</span>
             <div class="camp-illustration">🏔️</div>
             <h3>მწვერვალის დაპყრობა</h3>
-            <p>გადაიყვანე ერთეულები ერთმანეთში მარტივიდან რთულისკენ და აიტანე დროშა მწვერვალზე!</p>
+            <p>გამოიყენე ნასწავლი ფორმულები: გადაიყვანე ერთეულები და დაშალე რიცხვები კილომეტრებსა და მეტრებში!</p>
           </div>
           <div class="camp-footer">
-            <span class="camp-stars" id="stars-c3">⭐ 0 / 9</span>
+            <span class="camp-stars" id="stars-c3">⭐ 0 / 16</span>
             <button class="btn-enter" data-open="view-camp3">დაწყება ➔</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= VIEW 1: CAMP 1 (SIMPLE THEORY & DIFFERENCE) ================= -->
+    <!-- ================= VIEW 1: CAMP 1 (THEORY + FORMULAS) ================= -->
     <section id="view-camp1" class="view">
       <div class="panel">
         <div class="step-pills">
           <button class="step-pill active" data-tstep="t1">1. გაიცანი 5 ერთეული</button>
-          <button class="step-pill" data-tstep="t2">2. რა განსხვავებაა მათ შორის?</button>
-          <button class="step-pill" data-tstep="t3">3. სახაზავის ლაბორატორია</button>
+          <button class="step-pill" data-tstep="t2">2. განსხვავება და ცხრილი</button>
+          <button class="step-pill" data-tstep="t3">3. გამოთვლის ფორმულები</button>
+          <button class="step-pill" data-tstep="t4">4. სახაზავის ლაბორატორია</button>
         </div>
 
-        <!-- Theory Step 1 -->
+        <!-- Step 1.1: Units -->
         <div id="t1" class="theory-step active">
-          <h2>რატომ გვაქვს სიგრძის 5 სხვადასხვა ერთეული?</h2>
-          <p style="color: var(--muted); margin-bottom: 12px;">
-            პატარა ჭიანჭველას და ქალაქებს შორის გზას ერთი და იმავე ერთეულით ვერ გავზომავთ. დააწკაპუნე თითოეულ ერთეულზე უმცირესიდან უდიდესისკენ:
-          </p>
+          <h2>სიგრძის 5 ძირითადი ერთეული (უმცირესიდან უდიდესისკენ)</h2>
+          <p style="color: var(--muted);">დააწკაპუნე თითოეულ ბარათზე, რომ ნახო მარტივი მაგალითი:</p>
 
           <div class="unit-selector">
             <div class="u-btn active" data-u="mm"><span class="sym">მმ</span><span class="lbl">მილიმეტრი</span></div>
@@ -774,34 +814,30 @@
             <div class="u-btn" data-u="km"><span class="sym">კმ</span><span class="lbl">კილომეტრი</span></div>
           </div>
 
-          <div class="spotlight-box" id="spotlight-box">
-            <!-- JS fills this -->
-          </div>
+          <div class="spotlight-box" id="spotlight-box"></div>
         </div>
 
-        <!-- Theory Step 2: Visual Comparison -->
+        <!-- Step 1.2: Difference & Reading Table -->
         <div id="t2" class="theory-step">
-          <h2>როგორ განსხვავდებიან ერთმანეთისგან? (შედარება)</h2>
-          <p style="color: var(--muted);">
-            დააკვირდი, როგორ იზრდება ზომა ყოველ მომდევნო საფეხურზე:
-          </p>
+          <h2>როგორ განსხვავდებიან ერთმანეთისგან?</h2>
+          <p style="color: var(--muted);">დააკვირდი ზომის ზოლებს და დაიმახსოვრე, როგორ იკითხება თითოეული შემოკლება:</p>
 
           <div class="compare-row">
             <div class="bar-item">
-              <div class="bar-head"><span>1. მილიმეტრი (მმ) — ნემსის წვერივით პატარა</span><span>ყველაზე მცირე</span></div>
-              <div class="visual-bar" style="width: 4%; background: #38bdf8;"></div>
+              <div class="bar-head"><span>1. მილიმეტრი (მმ) — ყველაზე მცირე</span><span>1 სმ-ის მეათედი</span></div>
+              <div class="visual-bar" style="width: 5%; background: #38bdf8;"></div>
             </div>
             <div class="bar-item">
               <div class="bar-head"><span>2. სანტიმეტრი (სმ) — 10-ჯერ მეტია მილიმეტრზე</span><span>1 სმ = 10 მმ</span></div>
-              <div class="visual-bar" style="width: 16%; background: #0284c7;"></div>
+              <div class="visual-bar" style="width: 18%; background: #0284c7;"></div>
             </div>
             <div class="bar-item">
               <div class="bar-head"><span>3. დეციმეტრი (დმ) — 10-ჯერ მეტია სანტიმეტრზე</span><span>1 დმ = 10 სმ</span></div>
-              <div class="visual-bar" style="width: 36%; background: #059669;"></div>
+              <div class="visual-bar" style="width: 38%; background: #059669;"></div>
             </div>
             <div class="bar-item">
-              <div class="bar-head"><span>4. მეტრი (მ) — 10-ჯერ მეტია დეციმეტრზე (და 100-ჯერ მეტი სმ-ზე!)</span><span>1 მ = 10 დმ = 100 სმ</span></div>
-              <div class="visual-bar" style="width: 68%; background: #d97706;"></div>
+              <div class="bar-head"><span>4. მეტრი (მ) — 100-ჯერ მეტია სანტიმეტრზე</span><span>1 მ = 10 დმ = 100 სმ</span></div>
+              <div class="visual-bar" style="width: 70%; background: #d97706;"></div>
             </div>
             <div class="bar-item">
               <div class="bar-head"><span>5. კილომეტრი (კმ) — 1000-ჯერ მეტია მეტრზე!</span><span>1 კმ = 1000 მ</span></div>
@@ -809,13 +845,75 @@
             </div>
           </div>
 
-          <div style="margin-top: 18px; background: #fef3c7; padding: 14px; border-radius: 14px; font-weight: 700; color: #92400e;">
-            💡 მარტივი წესი: მმ, სმ და დმ სახაზავზე ეტევა; მეტრით ოთახს ვზომავთ; კილომეტრით კი — ქალაქებს შორის გზას!
+          <table class="read-table">
+            <thead>
+              <tr><th>სიგრძის ერთეული</th><th>იკითხება</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>კმ</td><td>კილომეტრი</td></tr>
+              <tr><td>მ</td><td>მეტრი</td></tr>
+              <tr><td>დმ</td><td>დეციმეტრი</td></tr>
+              <tr><td>სმ</td><td>სანტიმეტრი</td></tr>
+              <tr><td>მმ</td><td>მილიმეტრი</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Step 1.3: FORMULAS (Like Textbook p.82) -->
+        <div id="t3" class="theory-step">
+          <h2>📐 გამოთვლის ფორმულები — როგორ გადავიყვანოთ ერთეულები?</h2>
+          <p style="color: var(--muted);">დაიმახსოვრე ეს 3 მარტივი ფორმულა და ნებისმიერ ამოცანას ადვილად ამოხსნი:</p>
+
+          <div class="formula-grid">
+            <!-- Formula 1 -->
+            <div class="formula-card blue">
+              <span class="formula-badge">ფორმულა 1 • დიდი ➔ პატარაში</span>
+              <h3>გამრავლების წესი</h3>
+              <p>როცა დიდი ერთეული გადაგვყავს პატარაში, <strong>ვამრავლებთ</strong>:</p>
+              <div class="formula-math">
+                კმ × 1000 = მ<br>
+                მ × 100 = სმ<br>
+                სმ × 10 = მმ
+              </div>
+              <p><strong>მაგალითი:</strong> 4 კმ = 4 × 1000 = <strong>4 000 მ</strong></p>
+            </div>
+
+            <!-- Formula 2 -->
+            <div class="formula-card green">
+              <span class="formula-badge">ფორმულა 2 • შედგენილი ➔ პატარაში</span>
+              <h3>გადაყვანა + მიმატება</h3>
+              <p>ჯერ დიდ ერთეულს გადავიყვანთ და მერე <strong>მივუმატებთ</strong> დარჩენილს:</p>
+              <div class="formula-math">
+                (კმ × 1000) + მ = სულ მ
+              </div>
+              <p><strong>მაგალითი (დავ. 2):</strong><br>
+              2 კმ 700 მ = (2 × 1000) + 700 = <strong>2 700 მ</strong><br>
+              6 კმ 7 მ = (6 × 1000) + 7 = <strong>6 007 მ</strong></p>
+            </div>
+
+            <!-- Formula 3 -->
+            <div class="formula-card amber">
+              <span class="formula-badge">ფორმულა 3 • პატარა ➔ კმ და მ</span>
+              <h3>ათასეულების გამოყოფა</h3>
+              <p>1 კმ შეიცავს <strong>1000 მ-ს</strong>. ამიტომ რამდენი ათასიც არის რიცხვში, იმდენი კილომეტრია:</p>
+              <div class="formula-math">
+                რიცხვი = [ათასები] კმ + [ნაშთი] მ
+              </div>
+              <p><strong>მაგალითი 1:</strong><br>
+              <strong>35 750 მ</strong>-ში 35 ათასია ➔ <strong>35 კმ 750 მ</strong><br>
+              <strong>5 025 მ</strong>-ში 5 ათასია ➔ <strong>5 კმ 25 მ</strong></p>
+            </div>
+          </div>
+
+          <div class="book-example">
+            <strong>📖 ყურადღება მიაქციე ნულებს!</strong><br>
+            • როცა <strong>6 კმ 7 მ</strong> გადაგვყავს მეტრებში: 6000 + 7 = <strong>6 007 მ</strong> (და არა 670 ან 67!).<br>
+            • როცა <strong>5 025 მ</strong>-ს ვშლით: 5000 მ = 5 კმ, ხოლო დარჩენილი 025 მ იწერება როგორც <strong>25 მ</strong> ➔ <strong>5 კმ 25 მ</strong>.
           </div>
         </div>
 
-        <!-- Theory Step 3: Ruler -->
-        <div id="t3" class="theory-step">
+        <!-- Step 1.4: Ruler -->
+        <div id="t4" class="theory-step">
           <h2>დააკვირდი სახაზავს ახლოდან</h2>
           <p style="color: var(--muted); margin-bottom: 12px;">
             დიდი ხაზები <strong>სანტიმეტრებია</strong>, ხოლო მათ შორის 10 პატარა ხაზი — <strong>მილიმეტრები</strong>.
@@ -835,21 +933,21 @@
           </div>
 
           <div style="margin-top: 20px; text-align: right;">
-            <button class="action-btn green" id="btn-finish-theory">✅ გავიგე მასალა! ვარსკვლავის აღება ⭐</button>
+            <button class="action-btn green" id="btn-finish-theory">✅ ვისწავლე წესები და ფორმულები! ვარსკვლავის აღება ⭐</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= VIEW 2: CAMP 2 (SORTING EASY -> HARD) ================= -->
+    <!-- ================= VIEW 2: CAMP 2 (14 ITEMS SORTING) ================= -->
     <section id="view-camp2" class="view">
       <div class="panel">
         <div class="level-bar">
           <div>
             <span class="diff-badge diff-easy" id="c2-diff">საფეხური 1: მარტივი</span>
-            <strong style="margin-left: 10px;" id="c2-counter">ნივთი 1 / 10</strong>
+            <strong style="margin-left: 10px;" id="c2-counter">ნივთი 1 / 14</strong>
           </div>
-          <div style="font-weight: 800; color: var(--forest-dark);" id="c2-score">⭐ ქულა: 0 / 10</div>
+          <div style="font-weight: 800; color: var(--forest-dark);" id="c2-score">⭐ ქულა: 0 / 14</div>
         </div>
 
         <div class="item-stage">
@@ -874,14 +972,14 @@
       </div>
     </section>
 
-    <!-- ================= VIEW 3: CAMP 3 (CONVERSIONS EASY -> HARD) ================= -->
+    <!-- ================= VIEW 3: CAMP 3 (16 CONVERSION TASKS) ================= -->
     <section id="view-camp3" class="view">
       <div class="panel">
         <div class="mountain-progress">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
             <span class="diff-badge diff-easy" id="c3-diff">საფეხური 1: მარტივი</span>
-            <strong id="c3-step-lbl">ნაბიჯი 1 / 9 მწვერვალამდე 🚩</strong>
-            <span style="font-weight: 800; color: var(--mountain);" id="c3-score">⭐ ქულა: 0 / 9</span>
+            <strong id="c3-step-lbl">ამოცანა 1 / 16 მწვერვალამდე 🚩</strong>
+            <span style="font-weight: 800; color: var(--mountain);" id="c3-score">⭐ ქულა: 0 / 16</span>
           </div>
           <div class="climb-track">
             <div class="climb-fill" id="climb-fill"></div>
@@ -889,12 +987,14 @@
         </div>
 
         <div class="math-stage">
-          <p style="color: var(--muted); font-weight: 700;">ჩაწერე გამოტოვებული რიცხვი, რომ ალპინისტი ზემოთ ავიდეს:</p>
+          <p id="c3-instruction" style="color: var(--muted); font-weight: 700;">ჩაწერე გამოტოვებული რიცხვი:</p>
 
-          <div class="eq-row">
-            <span id="c3-left">2 სმ =</span>
-            <input type="text" id="c3-input" class="num-box" placeholder="?" inputmode="numeric" />
-            <span id="c3-right">მმ</span>
+          <!-- Dynamic Equation Area (Supports 1 or 2 inputs!) -->
+          <div class="eq-row" id="c3-eq-container"></div>
+
+          <div>
+            <button class="action-btn outline" id="c3-show-formula" style="padding: 6px 14px; font-size: 0.88rem;">📐 ფორმულის ჩვენება</button>
+            <div class="mini-formula" id="c3-formula-box"></div>
           </div>
 
           <div class="num-pad" id="c3-pad">
@@ -914,10 +1014,10 @@
 
           <div style="display: flex; justify-content: center; gap: 12px; margin-top: 14px;">
             <button class="action-btn purple" id="c3-check">შემოწმება ✓</button>
-            <button class="action-btn" id="c3-next" style="display: none;">შემდეგი ნაბიჯი ➔</button>
+            <button class="action-btn" id="c3-next" style="display: none;">შემდეგი ამოცანა ➔</button>
           </div>
 
-          <div class="msg-box" id="c3-msg" style="max-width: 540px; margin: 16px auto 0;"></div>
+          <div class="msg-box" id="c3-msg" style="max-width: 580px; margin: 16px auto 0;"></div>
         </div>
       </div>
     </section>
@@ -934,10 +1034,10 @@
 
       function updateStars() {
         var total = starC1 + starC2 + starC3;
-        document.getElementById('total-stars').textContent = '⭐ ვარსკვლავები: ' + total;
+        document.getElementById('total-stars').textContent = '⭐ ვარსკვლავები: ' + total + ' / 31';
         document.getElementById('stars-c1').textContent = '⭐ ' + starC1 + ' / 1';
-        document.getElementById('stars-c2').textContent = '⭐ ' + starC2 + ' / 10';
-        document.getElementById('stars-c3').textContent = '⭐ ' + starC3 + ' / 9';
+        document.getElementById('stars-c2').textContent = '⭐ ' + starC2 + ' / 14';
+        document.getElementById('stars-c3').textContent = '⭐ ' + starC3 + ' / 16';
       }
 
       function showView(id) {
@@ -947,18 +1047,11 @@
       }
 
       document.querySelectorAll('[data-open]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          showView(btn.getAttribute('data-open'));
-        });
+        btn.addEventListener('click', function () { showView(btn.getAttribute('data-open')); });
       });
 
-      document.getElementById('btn-back-map').addEventListener('click', function () {
-        showView('view-map');
-      });
-
-      document.getElementById('go-home-brand').addEventListener('click', function () {
-        showView('view-map');
-      });
+      document.getElementById('btn-back-map').addEventListener('click', function () { showView('view-map'); });
+      document.getElementById('go-home-brand').addEventListener('click', function () { showView('view-map'); });
 
       /* ================= CAMP 1: THEORY ================= */
       var stepPills = document.querySelectorAll('.step-pill');
@@ -979,7 +1072,7 @@
           emoji: '🐜',
           title: 'მილიმეტრი (მმ) — ყველაზე პატარა ერთეული',
           desc: 'მილიმეტრი იმდენად პატარაა, როგორც რვეულის რამდენიმე ფურცლის სისქე ან პატარა ჭიანჭველა.',
-          when: 'ვიყენებთ, როცა ძალიან პატარა საგნებს ვზომავთ (მაგ: მონეტის სისქე, ღილაკი).',
+          when: 'ვიყენებთ ძალიან პატარა საგნებისთვის (მაგ: მონეტის სისქე, ღილაკი, ასანთის ღერის სისქე).',
           rule: '10 მმ = 1 სმ'
         },
         cm: {
@@ -1017,11 +1110,11 @@
         var d = unitDetails[uKey];
         spotlightBox.innerHTML =
           '<div class="spotlight-emoji">' + d.emoji + '</div>' +
-          '<div class="spotlight-text">' +
-          '<h3>' + d.title + '</h3>' +
-          '<p>' + d.desc + '</p>' +
+          '<div>' +
+          '<h3 style="color: var(--ocean-dark); margin-bottom:6px;">' + d.title + '</h3>' +
+          '<p style="margin-bottom:6px;">' + d.desc + '</p>' +
           '<p><strong>სად ვიყენებთ:</strong> ' + d.when + '</p>' +
-          '<span class="rule-chip">დაიმახსოვრე: ' + d.rule + '</span>' +
+          '<span class="rule-chip">ფორმულა: ' + d.rule + '</span>' +
           '</div>';
       }
       setUnitCard('mm');
@@ -1034,7 +1127,7 @@
         });
       });
 
-      /* Ruler ticks */
+      /* Ruler */
       var expRuler = document.getElementById('exp-ruler');
       for (var i = 0; i <= 150; i++) {
         var tick = document.createElement('div');
@@ -1066,30 +1159,33 @@
       document.getElementById('btn-finish-theory').addEventListener('click', function () {
         starC1 = 1;
         updateStars();
-        alert('🎉 ყოჩაღ! შენ დაასრულე აღმოჩენების კარავი და მიიღე 1 ვარსკვლავი! ახლა შეგიძლია გადახვიდე მე-2 ბანაკში.');
+        alert('🎉 ყოჩაღ! შენ გაეცანი თეორიასა და გამოთვლის ფორმულებს და მიიღე 1 ვარსკვლავი!');
         showView('view-map');
       });
 
-      /* ================= CAMP 2: SORTING GAME (EASY -> HARD) ================= */
+      /* ================= CAMP 2: 14 ITEMS SORTING ================= */
       var camp2Items = [
-        // Easy (1-4)
+        // Easy (1-5)
         { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', emoji: '✏️', name: 'ფანქრის სიგრძე', ans: 'სმ', why: 'ფანქარი დაახლოებით 15 სანტიმეტრია.' },
         { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', emoji: '🛣️', name: 'გზა თბილისიდან ბათუმამდე', ans: 'კმ', why: 'ქალაქებს შორის დიდი მანძილი კილომეტრებით იზომება.' },
         { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', emoji: '🏫', name: 'საკლასო ოთახის სიგრძე', ans: 'მ', why: 'საკლასო ოთახი დაახლოებით 7–8 მეტრია.' },
         { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', emoji: '🐜', name: 'პატარა ჭიანჭველის სიგრძე', ans: 'მმ', why: 'ჭიანჭველა 1 სმ-ზე პატარაა, ამიტომ მილიმეტრით ვზომავთ.' },
-        // Medium (5-7)
-        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '📘', name: 'მათემატიკის წიგნის სიგრძე', ans: 'სმ', why: 'სახელმძღვანელო დაახლოებით 25 სანტიმეტრია.' },
+        { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', emoji: '📘', name: 'მათემატიკის წიგნის სიგრძე', ans: 'სმ', why: 'სახელმძღვანელო დაახლოებით 25 სანტიმეტრია.' },
+        // Medium (6-10)
         { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '🦒', name: 'მაღალი ჟირაფის სიმაღლე', ans: 'მ', why: 'ჟირაფი დაახლოებით 5 მეტრი სიმაღლისაა.' },
         { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '🪙', name: '1-ლარიანი მონეტის სისქე', ans: 'მმ', why: 'მონეტა ძალიან თხელია — დაახლოებით 2 მილიმეტრი.' },
-        // Harder / Tricky (8-10)
-        { level: 'საფეხური 3: ყურადღებით!', cls: 'diff-hard', emoji: '🎒', name: 'სასკოლო ზურგჩანთის სიმაღლე (40 სმ)', ans: 'დმ', why: '40 სმ ზუსტად 4 დეციმეტრია — საშუალო ზომის ნივთი!' },
-        { level: 'საფეხური 3: ყურადღებით!', cls: 'diff-hard', emoji: '🏞️', name: 'მდინარე მტკვრის სიგრძე', ans: 'კმ', why: 'მდინარე ასობით კილომეტრზე მიედინება.' },
-        { level: 'საფეხური 3: ყურადღებით!', cls: 'diff-hard', emoji: '🪑', name: 'მერხის სიგანე (60 სმ)', ans: 'დმ', why: '60 სმ იგივე 6 დეციმეტრია.' }
+        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '🏃', name: 'სკოლის დერეფნის სიგრძე', ans: 'მ', why: 'დერეფანი ათეულობით მეტრია, ამიტომ ვზომავთ მეტრებით.' },
+        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '🏞️', name: 'მდინარე მტკვრის სიგრძე', ans: 'კმ', why: 'მდინარე ასობით კილომეტრზე მიედინება.' },
+        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', emoji: '📱', name: 'მობილური ტელეფონის სიგრძე', ans: 'სმ', why: 'ტელეფონი დაახლოებით 14–15 სანტიმეტრია.' },
+        // Harder / Tricky (11-14)
+        { level: 'საფეხური 3: დასაფიქრებელი', cls: 'diff-hard', emoji: '🎒', name: 'სასკოლო ზურგჩანთის სიმაღლე (40 სმ)', ans: 'დმ', why: '40 სმ ზუსტად 4 დეციმეტრია — საშუალო ზომის ნივთი!' },
+        { level: 'საფეხური 3: დასაფიქრებელი', cls: 'diff-hard', emoji: '🪑', name: 'მერხის სიგანე (60 სმ)', ans: 'დმ', why: '60 სმ იგივე 6 დეციმეტრია.' },
+        { level: 'საფეხური 3: დასაფიქრებელი', cls: 'diff-hard', emoji: '🌧️', name: 'მოსული წვიმის ნალექის დონე', ans: 'მმ', why: 'მეტეოროლოგები წვიმის რაოდენობას მილიმეტრებით ზომავენ.' },
+        { level: 'საფეხური 3: დასაფიქრებელი', cls: 'diff-hard', emoji: '✈️', name: 'თვითმფრინავის ფრენის სიმაღლე (10 000 მ)', ans: 'კმ', why: '10 000 მ იგივე 10 კილომეტრია.' }
       ];
 
       var c2Idx = 0;
       var c2Locked = false;
-
       var c2Diff = document.getElementById('c2-diff');
       var c2Counter = document.getElementById('c2-counter');
       var c2ScoreEl = document.getElementById('c2-score');
@@ -1133,7 +1229,7 @@
             if (starC2 < camp2Items.length) {
               starC2++;
               updateStars();
-              c2ScoreEl.textContent = '⭐ ქულა: ' + starC2 + ' / 10';
+              c2ScoreEl.textContent = '⭐ ქულა: ' + starC2 + ' / 14';
             }
             c2Msg.className = 'msg-box show good';
             c2Msg.innerHTML = '✅ სწორია! ' + item.why;
@@ -1161,80 +1257,316 @@
 
       renderC2();
 
-      /* ================= CAMP 3: CONVERSIONS (EASY -> HARD) ================= */
+      /* ================= CAMP 3: 16 TASKS (INCLUDES TEXTBOOK EX 1 & TASK 2) ================= */
       var camp3Tasks = [
-        // Step 1: Easy (1-3)
-        { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', left: '2 სმ =', right: 'მმ', ans: 20, hint: '1 სმ = 10 მმ, ამიტომ 2 სმ = 20 მმ.' },
-        { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', left: '3 მ =', right: 'სმ', ans: 300, hint: '1 მ = 100 სმ, ამიტომ 3 მ = 300 სმ.' },
-        { level: 'საფეხური 1: მარტივი', cls: 'diff-easy', left: '4 კმ =', right: 'მ', ans: 4000, hint: '1 კმ = 1000 მ, ამიტომ 4 კმ = 4000 მ.' },
-        // Step 2: Medium (4-6)
-        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', left: '5 დმ =', right: 'სმ', ans: 50, hint: '1 დმ = 10 სმ, ამიტომ 5 დმ = 50 სმ.' },
-        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', left: '70 მმ =', right: 'სმ', ans: 7, hint: '10 მმ = 1 სმ, ამიტომ 70 მმ = 7 სმ.' },
-        { level: 'საფეხური 2: საშუალო', cls: 'diff-med', left: '250 სმ =', right: 'დმ', ans: 25, hint: '10 სმ = 1 დმ, ამიტომ 250 ÷ 10 = 25 დმ.' },
-        // Step 3: Compound IV Grade (7-9)
-        { level: 'საფეხური 3: მწვერვალი', cls: 'diff-hard', left: '1 მ 40 სმ =', right: 'სმ', ans: 140, hint: '1 მ = 100 სმ; 100 + 40 = 140 სმ.' },
-        { level: 'საფეხური 3: მწვერვალი', cls: 'diff-hard', left: '2 მ 35 სმ =', right: 'სმ', ans: 235, hint: '2 მ = 200 სმ; 200 + 35 = 235 სმ.' },
-        { level: 'საფეხური 3: მწვერვალი', cls: 'diff-hard', left: '5 კმ 80 მ =', right: 'მ', ans: 5080, hint: '5 კმ = 5000 მ; 5000 + 80 = 5080 მ.' }
+        // Stage 1: Basic conversions (1-5)
+        {
+          type: 'single',
+          level: 'საფეხური 1: მარტივი',
+          cls: 'diff-easy',
+          instr: 'ჩაწერე გამოტოვებული რიცხვი:',
+          left: '2 სმ =',
+          right: 'მმ',
+          ans: 20,
+          formula: 'ფორმულა: სმ × 10 = მმ  ➔  2 × 10 = 20',
+          hint: '1 სმ = 10 მმ, ამიტომ 2 სმ = 20 მმ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 1: მარტივი',
+          cls: 'diff-easy',
+          instr: 'ჩაწერე გამოტოვებული რიცხვი:',
+          left: '3 მ =',
+          right: 'სმ',
+          ans: 300,
+          formula: 'ფორმულა: მ × 100 = სმ  ➔  3 × 100 = 300',
+          hint: '1 მ = 100 სმ, ამიტომ 3 მ = 300 სმ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 1: მარტივი',
+          cls: 'diff-easy',
+          instr: 'ჩაწერე გამოტოვებული რიცხვი:',
+          left: '4 კმ =',
+          right: 'მ',
+          ans: 4000,
+          formula: 'ფორმულა: კმ × 1000 = მ  ➔  4 × 1000 = 4000',
+          hint: '1 კმ = 1000 მ, ამიტომ 4 კმ = 4000 მ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 1: მარტივი',
+          cls: 'diff-easy',
+          instr: 'ჩაწერე გამოტოვებული რიცხვი:',
+          left: '5 დმ =',
+          right: 'სმ',
+          ans: 50,
+          formula: 'ფორმულა: დმ × 10 = სმ  ➔  5 × 10 = 50',
+          hint: '1 დმ = 10 სმ, ამიტომ 5 დმ = 50 სმ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 1: მარტივი',
+          cls: 'diff-easy',
+          instr: 'ჩაწერე გამოტოვებული რიცხვი:',
+          left: '250 სმ =',
+          right: 'დმ',
+          ans: 25,
+          formula: 'ფორმულა: სმ ÷ 10 = დმ  ➔  250 ÷ 10 = 25',
+          hint: '10 სმ = 1 დმ, ამიტომ 250 ÷ 10 = 25 დმ.'
+        },
+
+        // Stage 2: Textbook Task 2 (*-ის ნაცვლად ჩასვი რიცხვები) (6-11)
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'დავალება 2 (ა): *-ის ნაცვლად ჩასვი რიცხვი, რომ მიიღო სწორი ტოლობა:',
+          left: '2 კმ 700 მ =',
+          right: 'მ',
+          ans: 2700,
+          formula: 'ფორმულა: (კმ × 1000) + მ  ➔  (2 × 1000) + 700 = 2700',
+          hint: '2 კმ = 2000 მ; 2000 მ + 700 მ = 2700 მ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'დავალება 2 (ბ): *-ის ნაცვლად ჩასვი რიცხვი, რომ მიიღო სწორი ტოლობა:',
+          left: '51 კმ 10 მ =',
+          right: 'მ',
+          ans: 51010,
+          formula: 'ფორმულა: (კმ × 1000) + მ  ➔  (51 × 1000) + 10 = 51010',
+          hint: '51 კმ = 51 000 მ; 51 000 მ + 10 მ = 51 010 მ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'დავალება 2 (გ): *-ის ნაცვლად ჩასვი რიცხვი, რომ მიიღო სწორი ტოლობა:',
+          left: '6 კმ 7 მ =',
+          right: 'მ',
+          ans: 6007,
+          formula: 'ფორმულა: (კმ × 1000) + მ  ➔  (6 × 1000) + 7 = 6007',
+          hint: '6 კმ = 6000 მ; 6000 მ + 7 მ = 6007 მ (ყურადღება: ორი ნული!).'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'ჩასვი გამოტოვებული რიცხვი:',
+          left: '5 კმ 80 მ =',
+          right: 'მ',
+          ans: 5080,
+          formula: 'ფორმულა: (კმ × 1000) + მ  ➔  (5 × 1000) + 80 = 5080',
+          hint: '5 კმ = 5000 მ; 5000 მ + 80 მ = 5080 მ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'ჩასვი გამოტოვებული რიცხვი:',
+          left: '2 მ 35 სმ =',
+          right: 'სმ',
+          ans: 235,
+          formula: 'ფორმულა: (მ × 100) + სმ  ➔  (2 × 100) + 35 = 235',
+          hint: '2 მ = 200 სმ; 200 სმ + 35 სმ = 235 სმ.'
+        },
+        {
+          type: 'single',
+          level: 'საფეხური 2: შედგენილი ერთეულები',
+          cls: 'diff-med',
+          instr: 'ჩასვი გამოტოვებული რიცხვი:',
+          left: '8 კმ 4 მ =',
+          right: 'მ',
+          ans: 8004,
+          formula: 'ფორმულა: (კმ × 1000) + მ  ➔  (8 × 1000) + 4 = 8004',
+          hint: '8 კმ = 8000 მ; 8000 მ + 4 მ = 8004 მ.'
+        },
+
+        // Stage 3: Textbook Example 1 (გამოსახე კილომეტრებსა და მეტრებში - 2 inputs!) (12-16)
+        {
+          type: 'double',
+          level: 'საფეხური 3: მწვერვალი (დაშლა კმ და მ)',
+          cls: 'diff-hard',
+          instr: 'მაგალითი 1 (ა): გამოსახე კილომეტრებსა და მეტრებში:',
+          left: '35 750 მ =',
+          mid: 'კმ',
+          right: 'მ',
+          ans1: 35,
+          ans2: 750,
+          formula: 'ფორმულა: 35 750-ში 35 ათასია ➔ 35 კმ და 750 მ',
+          hint: '1 კმ = 1000 მ. 35 750 მ შეიცავს 35 ათასს (35 კმ) და 750 მ-ს.'
+        },
+        {
+          type: 'double',
+          level: 'საფეხური 3: მწვერვალი (დაშლა კმ და მ)',
+          cls: 'diff-hard',
+          instr: 'მაგალითი 1 (ბ): გამოსახე კილომეტრებსა და მეტრებში:',
+          left: '5 025 მ =',
+          mid: 'კმ',
+          right: 'მ',
+          ans1: 5,
+          ans2: 25,
+          formula: 'ფორმულა: 5 025-ში 5 ათასია ➔ 5 კმ და 25 მ',
+          hint: '5 025 მ = 5000 მ + 25 მ = 5 კმ 25 მ.'
+        },
+        {
+          type: 'double',
+          level: 'საფეხური 3: მწვერვალი (დაშლა კმ და მ)',
+          cls: 'diff-hard',
+          instr: 'გამოსახე კილომეტრებსა და მეტრებში:',
+          left: '12 400 მ =',
+          mid: 'კმ',
+          right: 'მ',
+          ans1: 12,
+          ans2: 400,
+          formula: 'ფორმულა: 12 400-ში 12 ათასია ➔ 12 კმ და 400 მ',
+          hint: '12 400 მ = 12 000 მ + 400 მ = 12 კმ 400 მ.'
+        },
+        {
+          type: 'double',
+          level: 'საფეხური 3: მწვერვალი (დაშლა კმ და მ)',
+          cls: 'diff-hard',
+          instr: 'გამოსახე კილომეტრებსა და მეტრებში:',
+          left: '9 008 მ =',
+          mid: 'კმ',
+          right: 'მ',
+          ans1: 9,
+          ans2: 8,
+          formula: 'ფორმულა: 9 008-ში 9 ათასია ➔ 9 კმ და 8 მ',
+          hint: '9 008 მ = 9000 მ + 8 მ = 9 კმ 8 მ.'
+        },
+        {
+          type: 'double',
+          level: 'საფეხური 3: მწვერვალი (დაშლა კმ და მ)',
+          cls: 'diff-hard',
+          instr: 'ფინალური გამოცდა! გამოსახე კილომეტრებსა და მეტრებში:',
+          left: '40 050 მ =',
+          mid: 'კმ',
+          right: 'მ',
+          ans1: 40,
+          ans2: 50,
+          formula: 'ფორმულა: 40 050-ში 40 ათასია ➔ 40 კმ და 50 მ',
+          hint: '40 050 მ = 40 000 მ + 50 მ = 40 კმ 50 მ.'
+        }
       ];
 
       var c3Idx = 0;
       var c3Solved = false;
+      var activeInput = null;
 
       var c3Diff = document.getElementById('c3-diff');
       var c3StepLbl = document.getElementById('c3-step-lbl');
       var c3ScoreEl = document.getElementById('c3-score');
       var climbFill = document.getElementById('climb-fill');
-      var c3Left = document.getElementById('c3-left');
-      var c3Right = document.getElementById('c3-right');
-      var c3Input = document.getElementById('c3-input');
+      var c3Instr = document.getElementById('c3-instruction');
+      var c3EqContainer = document.getElementById('c3-eq-container');
+      var c3FormulaBox = document.getElementById('c3-formula-box');
       var c3Msg = document.getElementById('c3-msg');
       var c3Next = document.getElementById('c3-next');
+
+      function setActiveInput(inp) {
+        document.querySelectorAll('.num-box').forEach(function (el) {
+          el.classList.remove('active-field');
+        });
+        activeInput = inp;
+        if (activeInput) activeInput.classList.add('active-field');
+      }
 
       function renderC3() {
         c3Solved = false;
         var t = camp3Tasks[c3Idx];
         c3Diff.textContent = t.level;
         c3Diff.className = 'diff-badge ' + t.cls;
-        c3StepLbl.textContent = 'ნაბიჯი ' + (c3Idx + 1) + ' / ' + camp3Tasks.length + ' მწვერვალამდე 🚩';
+        c3StepLbl.textContent = 'ამოცანა ' + (c3Idx + 1) + ' / ' + camp3Tasks.length + ' მწვერვალამდე 🚩';
         climbFill.style.width = ((c3Idx / camp3Tasks.length) * 100) + '%';
-        c3Left.textContent = t.left;
-        c3Right.textContent = t.right;
-        c3Input.value = '';
+        c3Instr.textContent = t.instr;
+
+        c3FormulaBox.textContent = t.formula;
+        c3FormulaBox.classList.remove('show');
         c3Msg.className = 'msg-box';
         c3Msg.innerHTML = '';
         c3Next.style.display = 'none';
+
+        if (t.type === 'single') {
+          c3EqContainer.innerHTML =
+            '<span>' + t.left + '</span>' +
+            '<input type="text" id="inp-1" class="num-box" placeholder="*" inputmode="numeric" />' +
+            '<span>' + t.right + '</span>';
+        } else {
+          c3EqContainer.innerHTML =
+            '<span>' + t.left + '</span>' +
+            '<input type="text" id="inp-1" class="num-box" placeholder="?" inputmode="numeric" />' +
+            '<span>' + t.mid + '</span>' +
+            '<input type="text" id="inp-2" class="num-box" placeholder="?" inputmode="numeric" />' +
+            '<span>' + t.right + '</span>';
+        }
+
+        var inp1 = document.getElementById('inp-1');
+        var inp2 = document.getElementById('inp-2');
+        setActiveInput(inp1);
+
+        [inp1, inp2].forEach(function (el) {
+          if (!el) return;
+          el.addEventListener('focus', function () { setActiveInput(el); });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') checkC3();
+          });
+        });
       }
 
       function checkC3() {
-        var val = parseInt(c3Input.value.trim(), 10);
         var t = camp3Tasks[c3Idx];
-        if (isNaN(val)) {
-          c3Msg.className = 'msg-box show bad';
-          c3Msg.textContent = 'ჩაწერე რიცხვი შესამოწმებლად!';
-          return;
-        }
+        var inp1 = document.getElementById('inp-1');
+        var v1 = parseInt(inp1.value.trim(), 10);
 
-        if (val === t.ans) {
-          if (!c3Solved && starC3 < camp3Tasks.length) {
-            starC3++;
-            updateStars();
-            c3ScoreEl.textContent = '⭐ ქულა: ' + starC3 + ' / 9';
+        if (t.type === 'single') {
+          if (isNaN(v1)) {
+            c3Msg.className = 'msg-box show bad';
+            c3Msg.textContent = 'ჩაწერე რიცხვი *-ის ნაცვლად!';
+            return;
           }
-          c3Solved = true;
-          climbFill.style.width = (((c3Idx + 1) / camp3Tasks.length) * 100) + '%';
-          c3Msg.className = 'msg-box show good';
-          c3Msg.innerHTML = '🎉 ბრავო! სწორია! (' + t.hint + ')';
-          c3Next.textContent = (c3Idx < camp3Tasks.length - 1) ? 'შემდეგი ნაბიჯი ➔' : '🚩 მწვერვალი დაპყრობილია! რუკაზე დაბრუნება';
-          c3Next.style.display = 'inline-block';
+          if (v1 === t.ans) {
+            handleC3Success(t);
+          } else {
+            c3Msg.className = 'msg-box show bad';
+            c3Msg.innerHTML = '❌ სცადე კიდევ ერთხელ! <strong>მინიშნება:</strong> ' + t.hint;
+          }
         } else {
-          c3Msg.className = 'msg-box show bad';
-          c3Msg.innerHTML = '❌ სცადე კიდევ ერთხელ! <strong>მინიშნება:</strong> ' + t.hint;
+          var inp2 = document.getElementById('inp-2');
+          var v2 = parseInt(inp2.value.trim(), 10);
+          if (isNaN(v1) || isNaN(v2)) {
+            c3Msg.className = 'msg-box show bad';
+            c3Msg.textContent = 'შეავსე ორივე უჯრა (კილომეტრებიც და მეტრებიც)!';
+            return;
+          }
+          if (v1 === t.ans1 && v2 === t.ans2) {
+            handleC3Success(t);
+          } else {
+            c3Msg.className = 'msg-box show bad';
+            c3Msg.innerHTML = '❌ გადაამოწმე! <strong>მინიშნება:</strong> ' + t.hint;
+          }
         }
       }
 
+      function handleC3Success(t) {
+        if (!c3Solved && starC3 < camp3Tasks.length) {
+          starC3++;
+          updateStars();
+          c3ScoreEl.textContent = '⭐ ქულა: ' + starC3 + ' / 16';
+        }
+        c3Solved = true;
+        climbFill.style.width = (((c3Idx + 1) / camp3Tasks.length) * 100) + '%';
+        c3Msg.className = 'msg-box show good';
+        c3Msg.innerHTML = '🎉 ბრავო! სწორია! (' + t.hint + ')';
+        c3Next.textContent = (c3Idx < camp3Tasks.length - 1) ? 'შემდეგი ამოცანა ➔' : '🚩 მწვერვალი დაპყრობილია! რუკაზე დაბრუნება';
+        c3Next.style.display = 'inline-block';
+      }
+
       document.getElementById('c3-check').addEventListener('click', checkC3);
-      c3Input.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') checkC3();
+      document.getElementById('c3-show-formula').addEventListener('click', function () {
+        c3FormulaBox.classList.toggle('show');
       });
 
       c3Next.addEventListener('click', function () {
@@ -1248,13 +1580,15 @@
         }
       });
 
+      /* Touch Keypad supports switching between 1st and 2nd input box */
       document.querySelectorAll('.pad-key').forEach(function (k) {
         k.addEventListener('click', function () {
+          if (!activeInput) return;
           var v = k.getAttribute('data-k');
-          if (v === 'clear') c3Input.value = '';
-          else if (v === 'back') c3Input.value = c3Input.value.slice(0, -1);
-          else c3Input.value += v;
-          c3Input.focus();
+          if (v === 'clear') activeInput.value = '';
+          else if (v === 'back') activeInput.value = activeInput.value.slice(0, -1);
+          else activeInput.value += v;
+          activeInput.focus();
         });
       });
 
