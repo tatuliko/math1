@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ზომების ექსპედიცია — სიგრძის ერთეულები (IV კლასი)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #059669;
+      --secondary-light: #ecfdf5;
+      --accent: #d97706;
+      --accent-light: #fffbeb;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    /* Header & Top Navigation */
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      padding: 20px 16px 24px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title-row h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 2px solid transparent;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .module {
+      display: none;
+    }
+
+    .module.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    /* Sub-tabs for Theory */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sub-tab {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sub-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .theory-pane {
+      display: none;
+    }
+
+    .theory-pane.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: #1e293b;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    /* Grid layouts */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 10px;
+      margin: 16px 0;
+    }
+
+    .tool-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .tool-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* Unit Cards */
+    .unit-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    .unit-card:hover, .unit-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .unit-symbol {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+    }
+
+    .unit-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 4px 0;
+      display: block;
+    }
+
+    .unit-detail-panel {
+      margin-top: 18px;
+      padding: 20px;
+      background: #f8fafc;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+    }
+
+    /* Interactive Ruler */
+    .ruler-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-green {
+      background: var(--secondary);
+    }
+
+    .btn-green:hover {
+      background: #047857;
+    }
+
+    .ruler-wrapper {
+      overflow-x: auto;
+      padding: 20px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .ruler-body {
+      position: relative;
+      height: 110px;
+      background: linear-gradient(180deg, #fde68a 0%, #fcd34d 100%);
+      border: 2px solid #b45309;
+      border-radius: 8px;
+      min-width: 760px;
+      transition: transform 0.3s ease;
+      transform-origin: left center;
+    }
+
+    .ruler-body.zoomed {
+      transform: scaleX(1.85);
+      margin-right: 650px;
+    }
+
+    .dm-highlight {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 66.66%;
+      background: rgba(37, 99, 235, 0.16);
+      border-right: 3px dashed var(--primary);
+      display: none;
+      pointer-events: none;
+    }
+
+    .dm-highlight.visible {
+      display: block;
+    }
+
+    .dm-label {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tick {
+      position: absolute;
+      top: 0;
+      width: 1.5px;
+      background: #78350f;
+    }
+
+    .tick.cm {
+      height: 36px;
+      width: 2.5px;
+      background: #451a03;
+    }
+
+    .tick.half {
+      height: 24px;
+    }
+
+    .tick.mm {
+      height: 14px;
+    }
+
+    .tick-num {
+      position: absolute;
+      top: 40px;
+      transform: translateX(-50%);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #451a03;
+    }
+
+    /* Conversion Ladder & Examples */
+    .ladder {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+      padding: 18px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .ladder-step {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .ladder-arrow {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .example-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .example-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.08rem;
+    }
+
+    .example-steps {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      color: #1e293b;
+      display: none;
+    }
+
+    .example-steps.open {
+      display: block;
+    }
+
+    /* Module 2: Game */
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .score-pill {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .question-stage {
+      text-align: center;
+      padding: 24px 16px;
+      background: #f8fafc;
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .q-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .opt-btn {
+      padding: 16px 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn.correct {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--secondary-light);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Module 3: Trainer */
+    .trainer-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .task-equation {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .answer-input {
+      width: 140px;
+      padding: 10px 14px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid var(--primary);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-width: 420px;
+      margin: 16px auto;
+    }
+
+    .key-btn {
+      padding: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .key-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .cheat-sheet {
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--accent-light);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      display: none;
+      text-align: left;
+    }
+
+    .cheat-sheet.visible {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .main-nav {
+        grid-template-columns: 1fr;
+      }
+      .task-equation {
+        font-size: 1.4rem;
+      }
+      .keypad {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <h1>📏 ზომების ექსპედიცია — სიგრძის ერთეულები</h1>
+      <span class="badge">IV კლასი • მათემატიკა</span>
+    </div>
+    <nav class="main-nav">
+      <button class="nav-btn active" data-target="mod-theory">1. თეორია და ერთეულები</button>
+      <button class="nav-btn" data-target="mod-game">2. თამაში: რომელი ერთეული?</button>
+      <button class="nav-btn" data-target="mod-trainer">3. გარდაქმნების ტრენაჟორი</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= MODULE 1: THEORY ================= -->
+  <section id="mod-theory" class="module active">
+    <div class="sub-tabs">
+      <button class="sub-tab active" data-pane="pane-intro">1.1 რა არის გაზომვა?</button>
+      <button class="sub-tab" data-pane="pane-units">1.2 ხუთივე ერთეული</button>
+      <button class="sub-tab" data-pane="pane-ruler">1.3 ინტერაქტიული სახაზავი</button>
+      <button class="sub-tab" data-pane="pane-rules">1.4 კავშირები და მაგალითები</button>
+    </div>
+
+    <!-- Pane 1.1 -->
+    <div id="pane-intro" class="theory-pane active">
+      <div class="card">
+        <h2>რატომ გვჭირდება სიგრძის სხვადასხვა ერთეული?</h2>
+        <p class="lead">
+          გაზომვა ნიშნავს გავიგოთ, რამდენად გრძელი, მაღალი ან შორია ესა თუ ის საგანი და მანძილი. წარმოიდგინეთ, რა მოხდებოდა, თბილისიდან ბათუმამდე მანძილი სახაზავით რომ გაგვეზომა — ძალიან დიდ და მოუხერხებელ რიცხვს მივიღებდით! ამიტომ ადამიანებმა შექმნეს <strong>მცირე, საშუალო და დიდი</strong> საზომი ერთეულები.
+        </p>
+
+        <div class="info-box">
+          <strong>ისტორიული ცნობა:</strong> ძველად ადამიანები ზომავდნენ <em>მტკაველით, ციდით, ნაბიჯითა და ადლით</em>. მაგრამ რადგან ყველა ადამიანს სხვადასხვა ზომის ხელი და ნაბიჯი აქვს, შეთანხმდნენ საერთო, ზუსტ ერთეულებზე, რომლებიც მთელ მსოფლიოში ერთნაირია.
+        </div>
+
+        <h3>რომელ ხელსაწყოს ვიყენებთ გასაზომად?</h3>
+        <div class="grid-3">
+          <div class="tool-card">
+            <span class="tool-icon">📏</span>
+            <h4>სახაზავი</h4>
+            <p>ვიყენებთ რვეულში ხაზების, ფანქრის, საშლელისა და მცირე ზომის ნივთების გასაზომად (მმ, სმ, დმ).</p>
+          </div>
+          <div class="tool-card">
+            <span class="tool-icon">🎗️</span>
+            <h4>საზომი ლენტი (მეტრიანი)</h4>
+            <p>ვიყენებთ მაგიდის, კარის, საკლასო ოთახის სიგრძის ან ადამიანის სიმაღლის გასაზომად (სმ, მ).</p>
+          </div>
+          <div class="tool-card">
+            <span class="tool-icon">🚗</span>
+            <h4>ოდომეტრი / რუკა</h4>
+            <p>მანქანის ხელსაწყო და ციფრული რუკა ზომავს გრძელ გზებს სოფლებსა და ქალაქებს შორის (კმ).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 1.2 -->
+    <div id="pane-units" class="theory-pane">
+      <div class="card">
+        <h2>სიგრძის 5 ძირითადი ერთეული (უმცირესიდან უდიდესისკენ)</h2>
+        <p class="lead">დააწკაპუნეთ თითოეულ ბარათზე, რათა ნახოთ სად ვიყენებთ და რას შევადაროთ ჩვენს სხეულზე ან გარემოში:</p>
+
+        <div class="grid-5" id="unit-cards-container">
+          <div class="unit-card selected" data-unit="mm">
+            <span class="unit-symbol">მმ</span>
+            <span class="unit-name">მილიმეტრი</span>
+            <small>ყველაზე მცირე</small>
+          </div>
+          <div class="unit-card" data-unit="cm">
+            <span class="unit-symbol">სმ</span>
+            <span class="unit-name">სანტიმეტრი</span>
+            <small>10 მმ</small>
+          </div>
+          <div class="unit-card" data-unit="dm">
+            <span class="unit-symbol">დმ</span>
+            <span class="unit-name">დეციმეტრი</span>
+            <small>10 სმ</small>
+          </div>
+          <div class="unit-card" data-unit="m">
+            <span class="unit-symbol">მ</span>
+            <span class="unit-name">მეტრი</span>
+            <small>100 სმ</small>
+          </div>
+          <div class="unit-card" data-unit="km">
+            <span class="unit-symbol">კმ</span>
+            <span class="unit-name">კილომეტრი</span>
+            <small>1000 მ</small>
+          </div>
+        </div>
+
+        <div class="unit-detail-panel" id="unit-detail-panel">
+          <!-- ივსება JS-ით -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 1.3 -->
+    <div id="pane-ruler" class="theory-pane">
+      <div class="card">
+        <h2>ინტერაქტიული სასკოლო სახაზავი</h2>
+        <p class="lead">დააკვირდით სახაზავზე დანაყოფებს: ყოველი ორი დიდი რიცხვი ერთმანეთისგან <strong>1 სანტიმეტრით</strong> არის დაშორებული, ხოლო მათ შორის <strong>10 პატარა მილიმეტრია</strong>.</p>
+
+        <div class="ruler-controls">
+          <button class="btn" id="btn-zoom">🔍 ლუპის ჩართვა / გამორთვა (მმ-ების დასათვლელად)</button>
+          <button class="btn btn-outline" id="btn-dm">📐 1 დეციმეტრის (10 სმ) მონიშვნა</button>
+        </div>
+
+        <div class="ruler-wrapper">
+          <div class="ruler-body" id="ruler-body">
+            <div class="dm-highlight" id="dm-highlight">
+              <span class="dm-label">1 დეციმეტრი (1 დმ) = 10 სანტიმეტრი (10 სმ)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="margin-top: 18px;">
+          <strong>დავალება კლასისთვის:</strong> დაითვალეთ რამდენი პატარა ხაზია 0-დან 1-მდე? (10 მმ). რამდენი მილიმეტრი იქნება 2 სანტიმეტრში? (20 მმ).
+        </div>
+      </div>
+    </div>
+
+    <!-- Pane 1.4 -->
+    <div id="pane-rules" class="theory-pane">
+      <div class="card">
+        <h2>ერთეულებს შორის კავშირები და გარდაქმნის წესი</h2>
+        <p class="lead">დაიმახსოვრეთ მთავარი წესი: როცა <strong>დიდი ერთეული გადაგვყავს პატარაში — ვამრავლებთ</strong>, ხოლო როცა <strong>პატარა ერთეული გადაგვყავს დიდში — ვყოფთ</strong>.</p>
+
+        <div class="ladder">
+          <div class="ladder-step">1 კმ</div>
+          <span class="ladder-arrow">= 1000 მ</span>
+          <div class="ladder-step">1 მ</div>
+          <span class="ladder-arrow">= 10 დმ</span>
+          <div class="ladder-step">1 დმ</div>
+          <span class="ladder-arrow">= 10 სმ</span>
+          <div class="ladder-step">1 სმ</div>
+          <span class="ladder-arrow">= 10 მმ</span>
+          <div class="ladder-step">1 მმ</div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="info-box" style="margin:0;">
+            <strong>სანტიმეტრი და მილიმეტრი:</strong><br>
+            1 სმ = 10 მმ<br>
+            5 სმ = 50 მმ
+          </div>
+          <div class="info-box" style="margin:0;">
+            <strong>მეტრი, დეციმეტრი და სანტიმეტრი:</strong><br>
+            1 მ = 10 დმ = 100 სმ<br>
+            1 მ = 1000 მმ
+          </div>
+          <div class="info-box" style="margin:0;">
+            <strong>კილომეტრი და მეტრი:</strong><br>
+            1 კმ = 1000 მ<br>
+            2 კმ = 2000 მ
+          </div>
+        </div>
+
+        <h3>ამოხსნილი მაგალითები (დააწკაპუნეთ ნაბიჯების სანახავად)</h3>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span>მაგალითი 1: გადავიყვანოთ 3 მეტრი სანტიმეტრებში (3 მ = ? სმ)</span>
+            <button class="btn btn-outline toggle-ex">ახსნის ნახვა</button>
+          </div>
+          <div class="example-steps">
+            <p><strong>ნაბიჯი 1:</strong> ვიცით, რომ 1 მ = 100 სმ.</p>
+            <p><strong>ნაბიჯი 2:</strong> რადგან 3 მეტრი გვაქვს, ვამრავლებთ: 3 × 100 = <strong>300 სმ</strong>.</p>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span>მაგალითი 2: შედგენილი ერთეული — 2 მ 35 სმ = ? სმ</span>
+            <button class="btn btn-outline toggle-ex">ახსნის ნახვა</button>
+          </div>
+          <div class="example-steps">
+            <p><strong>ნაბიჯი 1:</strong> ჯერ მეტრები გადავიყვანოთ სანტიმეტრებში: 2 მ = 200 სმ.</p>
+            <p><strong>ნაბიჯი 2:</strong> მივუმატოთ დარჩენილი 35 სმ: 200 სმ + 35 სმ = <strong>235 სმ</strong>.</p>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-header">
+            <span>მაგალითი 3: კილომეტრი და მეტრი — 5 კმ 80 მ = ? მ</span>
+            <button class="btn btn-outline toggle-ex">ახსნის ნახვა</button>
+          </div>
+          <div class="example-steps">
+            <p><strong>ნაბიჯი 1:</strong> 1 კმ = 1000 მ, ამიტომ 5 კმ = 5000 მ.</p>
+            <p><strong>ნაბიჯი 2:</strong> ყურადღება მიაქციეთ! 80 მ ემატება 5000-ს: 5000 მ + 80 მ = <strong>5080 მ</strong> (და არა 580!).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODULE 2: GAME ================= -->
+  <section id="mod-game" class="module">
+    <div class="card">
+      <div class="game-top">
+        <h2>🎮 თამაში: „რომელი ერთეული შევარჩიო?“</h2>
+        <div>
+          <span class="score-pill" id="game-progress">კითხვა: 1 / 12</span>
+          <span class="score-pill" id="game-score" style="margin-left: 8px;">ქულა: 0</span>
+        </div>
+      </div>
+
+      <div id="game-area">
+        <div class="question-stage">
+          <span class="q-emoji" id="q-emoji">✏️</span>
+          <div class="q-title" id="q-title">ფანქრის სიგრძე</div>
+          <p class="lead" id="q-desc" style="margin-bottom:0;">რომელი საზომი ერთეულია ყველაზე მოსახერხებელი?</p>
+        </div>
+
+        <div class="options-grid" id="options-grid">
+          <button class="opt-btn" data-val="მმ">მილიმეტრი (მმ)</button>
+          <button class="opt-btn" data-val="სმ">სანტიმეტრი (სმ)</button>
+          <button class="opt-btn" data-val="დმ">დეციმეტრი (დმ)</button>
+          <button class="opt-btn" data-val="მ">მეტრი (მ)</button>
+          <button class="opt-btn" data-val="კმ">კილომეტრი (კმ)</button>
+        </div>
+
+        <div class="feedback-box" id="game-feedback"></div>
+
+        <div style="text-align: right; margin-top: 16px;">
+          <button class="btn" id="btn-next-q" style="display: none;">შემდეგი კითხვა ➔</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODULE 3: TRAINER ================= -->
+  <section id="mod-trainer" class="module">
+    <div class="card">
+      <div class="game-top">
+        <h2>🧮 გარდაქმნების ტრენაჟორი</h2>
+        <div>
+          <span class="score-pill" id="trainer-streak">სწორი პასუხები: 0</span>
+          <button class="btn btn-outline" id="btn-toggle-cheat" style="margin-left: 8px; padding: 6px 12px;">💡 დამხმარე დაფა</button>
+        </div>
+      </div>
+
+      <div class="cheat-sheet" id="cheat-sheet">
+        <strong>დამხმარე ცხრილი:</strong>
+        1 სმ = 10 მმ &nbsp;|&nbsp;
+        1 დმ = 10 სმ &nbsp;|&nbsp;
+        1 მ = 10 დმ = 100 სმ = 1000 მმ &nbsp;|&nbsp;
+        1 კმ = 1000 მ
+      </div>
+
+      <div class="trainer-box" style="margin-top: 16px;">
+        <div id="task-badge" style="font-size: 0.9rem; font-weight: 700; color: var(--primary);">საკლასო სავარჯიშო #1</div>
+
+        <div class="task-equation">
+          <span id="task-left">3 მ =</span>
+          <input type="text" id="trainer-input" class="answer-input" placeholder="?" inputmode="numeric" />
+          <span id="task-right">სმ</span>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn" data-key="back">⌫</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn" data-key="clear" style="color: var(--danger);">C</button>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 16px;">
+          <button class="btn btn-green" id="btn-check-task">შემოწმება ✓</button>
+          <button class="btn btn-outline" id="btn-next-task">შემდეგი მაგალითი ➔</button>
+        </div>
+
+        <div class="feedback-box" id="trainer-feedback" style="max-width: 560px; margin: 16px auto 0;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    /* ================= 1. MAIN NAVIGATION ================= */
+    var navBtns = document.querySelectorAll('.nav-btn');
+    var modules = document.querySelectorAll('.module');
+
+    navBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-target');
+        navBtns.forEach(function (b) { b.classList.remove('active'); });
+        modules.forEach(function (m) { m.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById(targetId).classList.add('active');
+      });
+    });
+
+    /* ================= 2. THEORY SUB-TABS ================= */
+    var subTabs = document.querySelectorAll('.sub-tab');
+    var panes = document.querySelectorAll('.theory-pane');
+
+    subTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var paneId = tab.getAttribute('data-pane');
+        subTabs.forEach(function (t) { t.classList.remove('active'); });
+        panes.forEach(function (p) { p.classList.remove('active'); });
+        tab.classList.add('active');
+        document.getElementById(paneId).classList.add('active');
+      });
+    });
+
+    /* ================= 3. UNIT CARDS DATA ================= */
+    var unitData = {
+      mm: {
+        title: 'მილიმეტრი (მმ) — უმცირესი ერთეული',
+        compare: 'დაახლოებით საბანკო ბარათის ან 10-ფურცლიანი რვეულის სისქე.',
+        usage: 'ვიყენებთ ძალიან პატარა საგნებისა და სიზუსტის გასაზომად: ჭიანჭველის სიგრძე, მონეტის სისქე, წვიმის ნალექის რაოდენობა.',
+        link: '10 მმ = 1 სმ'
+      },
+      cm: {
+        title: 'სანტიმეტრი (სმ) — ყოველდღიური ერთეული',
+        compare: 'დაახლოებით თქვენი საჩვენებელი თითის ფრჩხილის სიგანე.',
+        usage: 'ვიყენებთ სასკოლო და საოჯახო ნივთებისთვის: ფანქარი, რვეული, წიგნი, მობილური ტელეფონი.',
+        link: '1 სმ = 10 მმ | 100 სმ = 1 მ'
+      },
+      dm: {
+        title: 'დეციმეტრი (დმ) — ათი სანტიმეტრი',
+        compare: 'დაახლოებით ზრდასრული ადამიანის ხელისგულის სიგანე (ცერის ჩათვლით).',
+        usage: 'მოსახერხებელია საშუალო ზომის ნივთებისთვის: მერხის სიგანე, სკამის სიმაღლე, ზურგჩანთა.',
+        link: '1 დმ = 10 სმ | 10 დმ = 1 მ'
+      },
+      m: {
+        title: 'მეტრი (მ) — ძირითადი საზომი ერთეული',
+        compare: 'დაახლოებით ორი დიდი ნაბიჯი ან საკლასო ოთახის კარის სიგანე.',
+        usage: 'ვიყენებთ დიდი ობიექტებისა და მანძილებისთვის: საკლასო ოთახი, სკოლის დერეფანი, ხის სიმაღლე, სტადიონი.',
+        link: '1 მ = 10 დმ = 100 სმ = 1000 მმ'
+      },
+      km: {
+        title: 'კილომეტრი (კმ) — გრძელი მანძილების ერთეული',
+        compare: 'დაახლოებით 10-12 წუთის ფეხით სავალი გზა.',
+        usage: 'ვიყენებთ ქალაქებსა და სოფლებს შორის მანძილის, მდინარის სიგრძისა და ავტომობილის გზის გასაზომად.',
+        link: '1 კმ = 1000 მ'
+      }
+    };
+
+    var unitCards = document.querySelectorAll('.unit-card');
+    var detailPanel = document.getElementById('unit-detail-panel');
+
+    function renderUnitDetail(key) {
+      var info = unitData[key];
+      detailPanel.innerHTML =
+        '<h3>' + info.title + '</h3>' +
+        '<p><strong>🔍 თვალსაჩინო შედარება:</strong> ' + info.compare + '</p>' +
+        '<p><strong>📌 სად ვიყენებთ:</strong> ' + info.usage + '</p>' +
+        '<p style="margin-top:8px; color: var(--primary-dark); font-weight:700;">🔗 კავშირი: ' + info.link + '</p>';
+    }
+
+    renderUnitDetail('mm');
+
+    unitCards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        unitCards.forEach(function (c) { c.classList.remove('selected'); });
+        card.classList.add('selected');
+        renderUnitDetail(card.getAttribute('data-unit'));
+      });
+    });
+
+    /* ================= 4. INTERACTIVE RULER ================= */
+    var rulerBody = document.getElementById('ruler-body');
+    var maxCm = 15;
+    for (var i = 0; i <= maxCm * 10; i++) {
+      var tick = document.createElement('div');
+      var leftPct = (i / (maxCm * 10)) * 100;
+      tick.style.left = leftPct + '%';
+
+      if (i % 10 === 0) {
+        tick.className = 'tick cm';
+        var num = document.createElement('span');
+        num.className = 'tick-num';
+        num.style.left = leftPct + '%';
+        num.textContent = i / 10;
+        rulerBody.appendChild(num);
+      } else if (i % 5 === 0) {
+        tick.className = 'tick half';
+      } else {
+        tick.className = 'tick mm';
+      }
+      rulerBody.appendChild(tick);
+    }
+
+    document.getElementById('btn-zoom').addEventListener('click', function () {
+      rulerBody.classList.toggle('zoomed');
+    });
+
+    document.getElementById('btn-dm').addEventListener('click', function () {
+      document.getElementById('dm-highlight').classList.toggle('visible');
+    });
+
+    /* Toggle solved examples */
+    document.querySelectorAll('.toggle-ex').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var steps = btn.parentElement.nextElementSibling;
+        steps.classList.toggle('open');
+        btn.textContent = steps.classList.contains('open') ? 'დამალვა' : 'ახსნის ნახვა';
+      });
+    });
+
+    /* ================= 5. MODULE 2: GAME ================= */
+    var questions = [
+      { emoji: '✏️', title: 'ფანქრის სიგრძე', answer: 'სმ', reason: 'ფანქარი დაახლოებით 15–18 სანტიმეტრია, ამიტომ სანტიმეტრი ყველაზე ზუსტი და მოსახერხებელი ერთეულია.' },
+      { emoji: '🏫', title: 'საკლასო ოთახის სიგრძე', answer: 'მ', reason: 'საკლასო ოთახი რამდენიმე მეტრია (მაგალითად, 6–8 მ). სანტიმეტრებში ზედმეტად დიდი რიცხვი გამოვიდოდა.' },
+      { emoji: '🛣️', title: 'მანძილი თბილისიდან ქუთაისამდე', answer: 'კმ', reason: 'ქალაქებს შორის დიდი მანძილია (დაახლოებით 230 კმ), რაც მხოლოდ კილომეტრებით იზომება.' },
+      { emoji: '🐜', title: 'ჭიანჭველის სიგრძე', answer: 'მმ', reason: 'ჭიანჭველა 1 სანტიმეტრზე პატარაა (დაახლოებით 5–7 მმ), ამიტომ მილიმეტრი გვჭირდება.' },
+      { emoji: '📏', title: 'სასკოლო მერხის სიგანე', answer: 'დმ', reason: 'მერხის სიგანე დაახლოებით 5–6 დეციმეტრია (50–60 სმ). დეციმეტრი საშუალო საგნებისთვისაა.' },
+      { emoji: 'Match', emojiChar: '🔥', title: 'ასანთის ღერის სისქე', answer: 'მმ', reason: 'ასანთის ღერი ძალიან თხელია — დაახლოებით 2 მილიმეტრი.' },
+      { emoji: '🦒', title: 'ჟირაფის სიმაღლე', answer: 'მ', reason: 'ჟირაფი ძალიან მაღალი ცხოველია (დაახლოებით 5 მეტრი).' },
+      { emoji: '📘', title: 'მათემატიკის სახელმძღვანელოს სიგრძე', answer: 'სმ', reason: 'წიგნის სიგრძე დაახლოებით 24–26 სანტიმეტრია.' },
+      { emoji: '🏃', title: 'სკოლის დერეფნის სიგრძე', answer: 'მ', reason: 'დერეფანი ათეულობით მეტრია, ამიტომ ვზომავთ მეტრებით.' },
+      { emoji: '🪙', title: '1-ლარიანი მონეტის სისქე', answer: 'მმ', reason: 'მონეტა ძალიან თხელია (დაახლოებით 2 მმ).' },
+      { emoji: '🏞️', title: 'მდინარე მტკვრის სიგრძე', answer: 'კმ', reason: 'მდინარე ასობით კილომეტრზე მიედინება, ამიტომ კილომეტრს ვიყენებთ.' },
+      { emoji: '🎒', title: 'სასკოლო ზურგჩანთის სიმაღლე', answer: 'დმ', reason: 'ზურგჩანთა დაახლოებით 4 დეციმეტრია (40 სმ).' }
+    ];
+
+    var currentQ = 0;
+    var score = 0;
+    var answered = false;
+
+    var qEmoji = document.getElementById('q-emoji');
+    var qTitle = document.getElementById('q-title');
+    var qProgress = document.getElementById('game-progress');
+    var qScore = document.getElementById('game-score');
+    var optBtns = document.querySelectorAll('.opt-btn');
+    var gameFeedback = document.getElementById('game-feedback');
+    var btnNextQ = document.getElementById('btn-next-q');
+
+    function loadQuestion() {
+      answered = false;
+      var q = questions[currentQ];
+      qEmoji.textContent = q.emojiChar || q.emoji;
+      qTitle.textContent = q.title;
+      qProgress.textContent = 'კითხვა: ' + (currentQ + 1) + ' / ' + questions.length;
+      gameFeedback.className = 'feedback-box';
+      gameFeedback.innerHTML = '';
+      btnNextQ.style.display = 'none';
+
+      optBtns.forEach(function (btn) {
+        btn.disabled = false;
+        btn.classList.remove('correct', 'wrong');
+      });
+    }
+
+    optBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (answered) return;
+        answered = true;
+        var chosen = btn.getAttribute('data-val');
+        var q = questions[currentQ];
+
+        optBtns.forEach(function (b) {
+          b.disabled = true;
+          if (b.getAttribute('data-val') === q.answer) {
+            b.classList.add('correct');
+          }
+        });
+
+        if (chosen === q.answer) {
+          score++;
+          qScore.textContent = 'ქულა: ' + score;
+          gameFeedback.className = 'feedback-box show ok';
+          gameFeedback.innerHTML = '✅ სწორია! <strong>დასაბუთება:</strong> ' + q.reason;
+        } else {
+          btn.classList.add('wrong');
+          gameFeedback.className = 'feedback-box show err';
+          gameFeedback.innerHTML = '❌ სწორი პასუხია: <strong>' + q.answer + '</strong>. ' + q.reason;
+        }
+
+        btnNextQ.textContent = (currentQ < questions.length - 1) ? 'შემდეგი კითხვა ➔' : 'თავიდან დაწყება ↻';
+        btnNextQ.style.display = 'inline-block';
+      });
+    });
+
+    btnNextQ.addEventListener('click', function () {
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+      } else {
+        currentQ = 0;
+        score = 0;
+        qScore.textContent = 'ქულა: 0';
+      }
+      loadQuestion();
+    });
+
+    loadQuestion();
+
+    /* ================= 6. MODULE 3: TRAINER ================= */
+    var presetTasks = [
+      { left: '3 მ =', right: 'სმ', ans: 300, hint: '1 მ = 100 სმ, ამიტომ 3 × 100 = 300 სმ.' },
+      { left: '7 სმ =', right: 'მმ', ans: 70, hint: '1 სმ = 10 მმ, ამიტომ 7 × 10 = 70 მმ.' },
+      { left: '4 კმ =', right: 'მ', ans: 4000, hint: '1 კმ = 1000 მ, ამიტომ 4 × 1000 = 4000 მ.' },
+      { left: '250 სმ =', right: 'დმ', ans: 25, hint: '10 სმ = 1 დმ, ამიტომ 250 ÷ 10 = 25 დმ.' },
+      { left: '2 მ 35 სმ =', right: 'სმ', ans: 235, hint: '2 მ = 200 სმ; 200 + 35 = 235 სმ.' },
+      { left: '5 კმ 80 მ =', right: 'მ', ans: 5080, hint: '5 კმ = 5000 მ; 5000 + 80 = 5080 მ.' }
+    ];
+
+    var taskIndex = 0;
+    var streak = 0;
+    var currentTask = null;
+
+    var taskBadge = document.getElementById('task-badge');
+    var taskLeft = document.getElementById('task-left');
+    var taskRight = document.getElementById('task-right');
+    var trainerInput = document.getElementById('trainer-input');
+    var trainerFeedback = document.getElementById('trainer-feedback');
+    var trainerStreak = document.getElementById('trainer-streak');
+
+    function generateRandomTask() {
+      var type = Math.floor(Math.random() * 5);
+      var n1 = Math.floor(Math.random() * 8) + 2;
+      var n2 = Math.floor(Math.random() * 85) + 10;
+      if (type === 0) return { left: n1 + ' მ =', right: 'სმ', ans: n1 * 100, hint: n1 + ' × 100 = ' + (n1 * 100) + ' სმ.' };
+      if (type === 1) return { left: n1 + ' სმ =', right: 'მმ', ans: n1 * 10, hint: n1 + ' × 10 = ' + (n1 * 10) + ' მმ.' };
+      if (type === 2) return { left: n1 + ' კმ =', right: 'მ', ans: n1 * 1000, hint: n1 + ' × 1000 = ' + (n1 * 1000) + ' მ.' };
+      if (type === 3) return { left: n1 + ' მ ' + n2 + ' სმ =', right: 'სმ', ans: n1 * 100 + n2, hint: (n1 * 100) + ' + ' + n2 + ' = ' + (n1 * 100 + n2) + ' სმ.' };
+      return { left: (n1 * 10) + ' სმ =', right: 'დმ', ans: n1, hint: (n1 * 10) + ' ÷ 10 = ' + n1 + ' დმ.' };
+    }
+
+    function loadTask() {
+      trainerInput.value = '';
+      trainerFeedback.className = 'feedback-box';
+      trainerFeedback.innerHTML = '';
+
+      if (taskIndex < presetTasks.length) {
+        currentTask = presetTasks[taskIndex];
+        taskBadge.textContent = 'საკლასო სავარჯიშო #' + (taskIndex + 1);
+      } else {
+        currentTask = generateRandomTask();
+        taskBadge.textContent = 'დამატებითი სავარჯიშო #' + (taskIndex + 1);
+      }
+
+      taskLeft.textContent = currentTask.left;
+      taskRight.textContent = currentTask.right;
+      trainerInput.focus();
+    }
+
+    function checkTask() {
+      var val = parseInt(trainerInput.value.trim(), 10);
+      if (isNaN(val)) {
+        trainerFeedback.className = 'feedback-box show err';
+        trainerFeedback.textContent = 'გთხოვთ, ჩაწეროთ რიცხვი.';
+        return;
+      }
+
+      if (val === currentTask.ans) {
+        streak++;
+        trainerStreak.textContent = 'სწორი პასუხები: ' + streak;
+        trainerFeedback.className = 'feedback-box show ok';
+        trainerFeedback.innerHTML = '🎉 ყოჩაღ! პასუხი სწორია (' + currentTask.hint + ')';
+      } else {
+        trainerFeedback.className = 'feedback-box show err';
+        trainerFeedback.innerHTML = '❌ არ არის სწორი. <strong>მინიშნება:</strong> ' + currentTask.hint;
+      }
+    }
+
+    document.getElementById('btn-check-task').addEventListener('click', checkTask);
+    document.getElementById('btn-next-task').addEventListener('click', function () {
+      taskIndex++;
+      loadTask();
+    });
+
+    trainerInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') checkTask();
+    });
+
+    /* Touch Keypad */
+    document.querySelectorAll('.key-btn').forEach(function (k) {
+      k.addEventListener('click', function () {
+        var key = k.getAttribute('data-key');
+        if (key === 'clear') {
+          trainerInput.value = '';
+        } else if (key === 'back') {
+          trainerInput.value = trainerInput.value.slice(0, -1);
+        } else {
+          trainerInput.value += key;
+        }
+        trainerInput.focus();
+      });
+    });
+
+    document.getElementById('btn-toggle-cheat').addEventListener('click', function () {
+      document.getElementById('cheat-sheet').classList.toggle('visible');
+    });
+
+    loadTask();
+  });
+</script>
+</body>
+</html>
